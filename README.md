@@ -1,6 +1,6 @@
-# Kinatric api
+# Kinatric API
 
-Repository licensing policy for future api development. No application code is included yet.
+API software for the Kinatric robotics platform.
 
 ## License
 
