@@ -99,7 +99,7 @@ def main():
             put(stage,target,release_bytes(SOURCE/'packaging'/name))
         put(stage,'cmake/KinatricRuntime.cmake',release_bytes(SOURCE/'cmake/KinatricRuntime.cmake'))
         put(stage,'README.md',(SOURCE/'packaging/README.md').read_bytes())
-        for name in ['LICENSE', 'LICENSING.md', 'THIRD_PARTY_NOTICES.md', 'LICENSES/GPL-3.0-or-later.txt']:
+        for name in ['LICENSE', 'LICENSING.md', 'THIRD_PARTY_NOTICES.md', 'licenses/GPL-3.0-or-later.txt']:
             put(stage,name,(SOURCE/name).read_bytes())
         for p in stage.rglob('*'):
             if not p.is_file():continue
