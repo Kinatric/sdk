@@ -1,0 +1,15 @@
+{
+  "version": "0.10.5",
+  "abi": "arm64-v8a",
+  "ndk": "28.2.13676358",
+  "source": "Preserved only existing Cyclone DDS C/C++ dependencies; old SDK library and headers removed.",
+  "sha256": {
+    "libddsc.a": "a3e3d33bb6a3fd5953c70e9bb4173ff1fcc2981fd5e29992540bac40d3fb5e84",
+    "libddscxx.a": "52113c56d7e0a90a77c857be1a02a73eabd1178a7d364b06743db5eac465e517"
+  },
+  "unstripped_sha256": {
+    "libddsc.a": "0b932ce8b3f93c5f7eb745ccc86eb3003a5afaa1ec35e05c1a8599ee92bbd489",
+    "libddscxx.a": "43c2fc3d77499111e7eab2e2fb833772ec8d68785f0dbf3c5bd43715afce00ec"
+  },
+  "debug_info": "stripped"
+}

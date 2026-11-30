@@ -1,0 +1,10 @@
+
+foreach(name sport_client robot_state_client state_subscriber low_level motion_switcher)
+  add_executable(kinatric_d2_${name} d2_${name}.cpp)
+  target_link_libraries(kinatric_d2_${name} PRIVATE kinatric::sdk)
+  if(MSVC)
+    target_compile_options(kinatric_d2_${name} PRIVATE /utf-8)
+    set_property(TARGET kinatric_d2_${name} PROPERTY MSVC_RUNTIME_LIBRARY MultiThreadedDLL)
+  endif()
+  kinatric_copy_runtime(kinatric_d2_${name})
+endforeach()

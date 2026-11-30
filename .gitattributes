@@ -1,0 +1,2 @@
+# Keep the published bytes covered by the release manifest intact in Git.
+/kinatric_sdk_release/** -text

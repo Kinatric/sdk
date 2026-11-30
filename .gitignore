@@ -1,0 +1,7 @@
+/build*/
+/cmake-build-*/
+/.deps/
+/.idea/
+/*.log
+__pycache__/
+*.user

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(kinatric_sdk_examples LANGUAGES CXX)
+set(kinatric_DIR "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+find_package(kinatric CONFIG REQUIRED NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
+add_subdirectory(example)

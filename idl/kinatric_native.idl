@@ -1,0 +1,70 @@
+module kinatric {
+    enum ActuatorKindV1 {
+        POSITION_ACTUATOR, VELOCITY_ACTUATOR
+    };
+
+    @final struct ActuatorDescriptionV1 {
+        string name;
+        ActuatorKindV1 kind;
+        string motor;
+        boolean has_position_limits;
+        double hard_limits[2];
+        double soft_limits[2];
+        double max_velocity_rad_s;
+    };
+
+    @final struct RobotDescriptionV1 {
+        string model;
+        string profile_hash;
+        unsigned long actuator_count;
+        // Sequence index is the Go2 motor slot.
+        sequence<ActuatorDescriptionV1, 20> actuators;
+        // x and y in m/s, yaw in rad/s.
+        double command_max_velocity[3];
+    };
+};
+
+module kinatric {
+    @final struct AppliedJointV1 {
+        double q;
+        double dq;
+        double kp;
+        double kd;
+        double tau_ff;
+    };
+    enum LowCmdOutcomeV1 {
+        RECEIPT_UNKNOWN, RECEIPT_REJECTED, RECEIPT_APPLIED, RECEIPT_PARTIAL
+    };
+    // One final HAL decision per reserved target. Masks and joints use Go2 slot order.
+    @final struct LowCmdReceiptV1 {
+        unsigned long long owner;
+        unsigned long long session_id;
+        unsigned long owner_pid;
+        unsigned long long tick;
+        long long planned_ns;
+        long long sampled_ns;
+        long long completed_ns;
+        long long apply_before_ns;
+        long long deadline_ns;
+        unsigned long requested_mask;
+        unsigned long accepted_mask;
+        LowCmdOutcomeV1 outcome;
+        boolean passive;
+        AppliedJointV1 applied[20];
+    };
+};
+
+module kinatric {
+    // Correlates an actual HAL motor decision with the authorized external DDS sample.
+    @final struct ExternalLowCmdOriginV1 {
+        unsigned long long owner;
+        unsigned long long session_id;
+        unsigned long long tick;
+        unsigned long long edge_session;
+        unsigned long long grant_epoch;
+        octet participant[16];
+        octet writer[16];
+        long long relay_source_ns;
+        unsigned long command_crc;
+    };
+};

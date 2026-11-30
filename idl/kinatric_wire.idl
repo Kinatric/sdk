@@ -1,0 +1,214 @@
+// Wire schemas for D2 deployments. Keep the original DDS type names and field layouts.
+// Message types such as BmsCmd_ and PathPoint_ preserve compatibility with the protocol.
+// Check the robot's capabilities before using the associated features.
+module unitree_go { module msg { module dds_ {
+// Battery management command.
+@final struct BmsCmd_ {
+    octet off;
+    octet reserve[3];
+};
+}; }; };
+module unitree_go { module msg { module dds_ {
+// Battery management status and cell measurements.
+@final struct BmsState_ {
+    octet version_high;
+    octet version_low;
+    octet status;
+    // State of charge as a percentage in the range 0 to 100.
+    octet soc;
+    // Raw battery current. The firmware defines the scaling.
+    long current;
+    unsigned short cycle;
+    octet bq_ntc[2];
+    octet mcu_ntc[2];
+    unsigned short cell_vol[15];
+};
+}; }; };
+module unitree_go { module msg { module dds_ {
+// Orientation, inertial measurements and temperature.
+@final struct IMUState_ {
+    // Quaternion components use the order defined by the robot protocol.
+    float quaternion[4];
+    float gyroscope[3];
+    // Three-axis accelerometer readings in the device-defined coordinate frame.
+    float accelerometer[3];
+    float rpy[3];
+    octet temperature;
+};
+}; }; };
+module unitree_go { module msg { module dds_ {
+// Target values and gains for one motor slot.
+@final struct MotorCmd_ {
+    octet mode;
+    float q;
+    float dq;
+    float tau;
+    float kp;
+    float kd;
+    unsigned long reserve[3];
+};
+}; }; };
+module unitree_go { module msg { module dds_ {
+// Low-level actuator and peripheral command frame.
+@final struct LowCmd_ {
+    octet head[2];
+    octet level_flag;
+    octet frame_reserve;
+    unsigned long sn[2];
+    unsigned long version[2];
+    unsigned short bandwidth;
+    // The wire array has 20 slots. The active slot count depends on the robot model.
+    ::unitree_go::msg::dds_::MotorCmd_ motor_cmd[20];
+    ::unitree_go::msg::dds_::BmsCmd_ bms_cmd;
+    octet wireless_remote[40];
+    octet led[12];
+    octet fan[2];
+    octet gpio;
+    unsigned long reserve;
+    unsigned long crc;
+};
+}; }; };
+module unitree_go { module msg { module dds_ {
+// Position, velocity, torque estimate and status for one motor slot.
+@final struct MotorState_ {
+    octet mode;
+    float q;
+    float dq;
+    float ddq;
+    float tau_est;
+    float q_raw;
+    float dq_raw;
+    float ddq_raw;
+    octet temperature;
+    unsigned long lost;
+    unsigned long reserve[2];
+};
+}; }; };
+module unitree_go { module msg { module dds_ {
+// Low-level actuator, IMU, battery and peripheral feedback.
+@final struct LowState_ {
+    octet head[2];
+    octet level_flag;
+    octet frame_reserve;
+    unsigned long sn[2];
+    unsigned long version[2];
+    unsigned short bandwidth;
+    ::unitree_go::msg::dds_::IMUState_ imu_state;
+    // The wire array has 20 slots. Consult the model description for the active slots.
+    ::unitree_go::msg::dds_::MotorState_ motor_state[20];
+    ::unitree_go::msg::dds_::BmsState_ bms_state;
+    short foot_force[4];
+    short foot_force_est[4];
+    // Matches LowState samples to validity records. This is the robot's low-level counter.
+    unsigned long tick;
+    octet wireless_remote[40];
+    octet bit_flag;
+    float adc_reel;
+    octet temperature_ntc1;
+    octet temperature_ntc2;
+    float power_v;
+    float power_a;
+    unsigned short fan_frequency[4];
+    unsigned long reserve;
+    unsigned long crc;
+};
+}; }; };
+module unitree_go { module msg { module dds_ {
+// Time, pose and velocity at a trajectory waypoint.
+@final struct PathPoint_ {
+    // Waypoint time relative to the start of the trajectory.
+    float t_from_start;
+    float x;
+    float y;
+    float yaw;
+    float vx;
+    float vy;
+    float vyaw;
+};
+}; }; };
+module unitree_go { module msg { module dds_ {
+// Timestamp split into seconds and nanoseconds.
+@final struct TimeSpec_ {
+    long sec;
+    unsigned long nanosec;
+};
+}; }; };
+module unitree_go { module msg { module dds_ {
+// High-level motion state, pose and velocity.
+@final struct SportModeState_ {
+    // Timestamp in the robot's clock domain.
+    ::unitree_go::msg::dds_::TimeSpec_ stamp;
+    unsigned long error_code;
+    ::unitree_go::msg::dds_::IMUState_ imu_state;
+    octet mode;
+    float progress;
+    octet gait_type;
+    float foot_raise_height;
+    float position[3];
+    float body_height;
+    // Measured velocity reported by the robot.
+    float velocity[3];
+    float yaw_speed;
+    float range_obstacle[4];
+    short foot_force[4];
+    float foot_position_body[12];
+    float foot_speed_body[12];
+    ::unitree_go::msg::dds_::PathPoint_ path_point[10];
+};
+}; }; };
+module unitree_api { module msg { module dds_ {
+// Correlates a request with its response using the client-generated ID and service API ID.
+@final struct RequestIdentity_ {
+    long long id;
+    long long api_id;
+};
+}; }; };
+module unitree_api { module msg { module dds_ {
+// Optional lease identifier. A value of zero indicates that the request carries no lease.
+@final struct RequestLease_ {
+    long long id;
+};
+}; }; };
+module unitree_api { module msg { module dds_ {
+// Server scheduling priority and reply policy.
+@final struct RequestPolicy_ {
+    long priority;
+    // When true, the client requests no RPC response.
+    boolean noreply;
+};
+}; }; };
+module unitree_api { module msg { module dds_ {
+@final struct RequestHeader_ {
+    ::unitree_api::msg::dds_::RequestIdentity_ identity;
+    ::unitree_api::msg::dds_::RequestLease_ lease;
+    ::unitree_api::msg::dds_::RequestPolicy_ policy;
+};
+}; }; };
+module unitree_api { module msg { module dds_ {
+// RPC header with JSON and optional binary parameters.
+@final struct Request_ {
+    ::unitree_api::msg::dds_::RequestHeader_ header;
+    string parameter;
+    sequence<octet> binary;
+};
+}; }; };
+module unitree_api { module msg { module dds_ {
+// Server result code. Zero indicates success.
+@final struct ResponseStatus_ {
+    long code;
+};
+}; }; };
+module unitree_api { module msg { module dds_ {
+@final struct ResponseHeader_ {
+    ::unitree_api::msg::dds_::RequestIdentity_ identity;
+    ::unitree_api::msg::dds_::ResponseStatus_ status;
+};
+}; }; };
+module unitree_api { module msg { module dds_ {
+// RPC header with text or JSON data and optional binary output.
+@final struct Response_ {
+    ::unitree_api::msg::dds_::ResponseHeader_ header;
+    string data;
+    sequence<octet> binary;
+};
+}; }; };

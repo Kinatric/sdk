@@ -1,0 +1,19 @@
+ \
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+
+
+#ifndef CYCLONEDDS_TOPIC_BUILTIN_TOPIC_COPY_HPP_
+#define CYCLONEDDS_TOPIC_BUILTIN_TOPIC_COPY_HPP_
+
+ 
+
+#endif  

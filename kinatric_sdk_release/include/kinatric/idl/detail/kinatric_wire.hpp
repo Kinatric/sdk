@@ -1,0 +1,20 @@
+#pragma once
+ 
+#include <kinatric/idl/d2/detail/BmsCmd_.hpp>
+#include <kinatric/idl/d2/detail/BmsState_.hpp>
+#include <kinatric/idl/d2/detail/IMUState_.hpp>
+#include <kinatric/idl/d2/detail/LowCmd_.hpp>
+#include <kinatric/idl/d2/detail/LowState_.hpp>
+#include <kinatric/idl/d2/detail/MotorCmd_.hpp>
+#include <kinatric/idl/d2/detail/MotorState_.hpp>
+#include <kinatric/idl/d2/detail/PathPoint_.hpp>
+#include <kinatric/idl/d2/detail/SportModeState_.hpp>
+#include <kinatric/idl/d2/detail/TimeSpec_.hpp>
+#include <kinatric/idl/detail/rpc/RequestIdentity_.hpp>
+#include <kinatric/idl/detail/rpc/RequestLease_.hpp>
+#include <kinatric/idl/detail/rpc/RequestPolicy_.hpp>
+#include <kinatric/idl/detail/rpc/RequestHeader_.hpp>
+#include <kinatric/idl/detail/rpc/Request_.hpp>
+#include <kinatric/idl/detail/rpc/ResponseStatus_.hpp>
+#include <kinatric/idl/detail/rpc/ResponseHeader_.hpp>
+#include <kinatric/idl/detail/rpc/Response_.hpp>

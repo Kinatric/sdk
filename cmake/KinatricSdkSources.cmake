@@ -1,0 +1,13 @@
+set(KINATRIC_SDK_SOURCES
+  "${CMAKE_CURRENT_LIST_DIR}/../src/robot/channel/channel_factory.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../src/robot/client/client.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../src/robot/d2/sport/sport_client.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../src/robot/d2/motion_switcher/motion_switcher_client.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../src/robot/d2/robot_state/robot_state_client.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../src/robot/d2/state/state_subscriber.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../src/robot/d2/low_level/crc.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../src/robot/d2/low_level/low_level_client.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../src/robot/d2w/low_level/wheel_target.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../src/idl/wire_support.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../src/idl/status_wire_support.cpp"
+)
