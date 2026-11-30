@@ -17,7 +17,7 @@ module kinatric {
         string model;
         string profile_hash;
         unsigned long actuator_count;
-        // Sequence index is the Go2 motor slot.
+        // Sequence index is the D2 motor slot.
         sequence<ActuatorDescriptionV1, 20> actuators;
         // x and y in m/s, yaw in rad/s.
         double command_max_velocity[3];
@@ -35,7 +35,7 @@ module kinatric {
     enum LowCmdOutcomeV1 {
         RECEIPT_UNKNOWN, RECEIPT_REJECTED, RECEIPT_APPLIED, RECEIPT_PARTIAL
     };
-    // One final HAL decision per reserved target. Masks and joints use Go2 slot order.
+    // One final HAL decision per reserved target. Masks and joints use D2 slot order.
     @final struct LowCmdReceiptV1 {
         unsigned long long owner;
         unsigned long long session_id;
