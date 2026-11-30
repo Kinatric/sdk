@@ -72,3 +72,7 @@ The DDS `idl/` and `idlc/` directories contain build tool headers. The release p
 ## License
 
 For the license terms covering the SDK and third-party components, see [LICENSE](LICENSE) and [Third-Party Licenses](thirdparty/licenses/).
+
+## Licensing policy
+
+Kinatric-owned software is licensed under **GPL-3.0-or-later**. See [LICENSING.md](LICENSING.md), [LICENSE](LICENSE), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for scope and upstream notices.

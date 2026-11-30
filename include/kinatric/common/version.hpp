@@ -1,4 +1,5 @@
-// Copyright (c) 2026 Chengdu NavBot Technology Co., Ltd. All rights reserved.
+// Copyright (c) 2026 Chengdu NavBot Technology Co., Ltd.
+// SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include <string>
 // MSVC iterator debugging changes the container ABI used by the prebuilt DDS libraries.

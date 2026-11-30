@@ -1,4 +1,5 @@
-# Copyright (c) 2026 Chengdu NavBot Technology Co., Ltd. All rights reserved.
+# Copyright (c) 2026 Chengdu NavBot Technology Co., Ltd.
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Build, verify and update the binary SDK distribution.
 
 Stage the complete distribution in a temporary directory, then apply the update
@@ -98,7 +99,8 @@ def main():
             put(stage,target,release_bytes(SOURCE/'packaging'/name))
         put(stage,'cmake/KinatricRuntime.cmake',release_bytes(SOURCE/'cmake/KinatricRuntime.cmake'))
         put(stage,'README.md',(SOURCE/'packaging/README.md').read_bytes())
-        put(stage,'LICENSE',(SOURCE/'LICENSE').read_bytes())
+        for name in ['LICENSE', 'LICENSING.md', 'THIRD_PARTY_NOTICES.md', 'LICENSES/GPL-3.0-or-later.txt']:
+            put(stage,name,(SOURCE/name).read_bytes())
         for p in stage.rglob('*'):
             if not p.is_file():continue
             content=release_bytes(p)

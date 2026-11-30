@@ -27,3 +27,7 @@ For your own project, point `kinatric_DIR` at this directory's `cmake/` folder. 
 ## Documentation
 
 See the Developer Guide in the Kinatric Documentation Center for setup, tutorials, and API reference.
+
+## Licensing policy
+
+Kinatric-owned software is licensed under **GPL-3.0-or-later**. See [LICENSING.md](LICENSING.md), [LICENSE](LICENSE), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for scope and upstream notices.

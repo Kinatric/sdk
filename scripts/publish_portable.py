@@ -1,4 +1,5 @@
-# Copyright (c) 2026 Chengdu NavBot Technology Co., Ltd. All rights reserved.
+# Copyright (c) 2026 Chengdu NavBot Technology Co., Ltd.
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Build and validate the Linux and Android binary distributions."""
 
 import argparse
@@ -106,7 +107,9 @@ def stage_common(stage, system, version):
     shutil.copy2(templates / "KinatricDds.cmake", cmake)
     shutil.copy2(SOURCE / "cmake/KinatricRuntime.cmake", cmake)
     shutil.copy2(templates / "CMakeLists.txt", stage)
-    shutil.copy2(SOURCE / "LICENSE", stage)
+    for name in ("LICENSE", "LICENSING.md", "THIRD_PARTY_NOTICES.md"):
+        shutil.copy2(SOURCE / name, stage)
+    shutil.copytree(SOURCE / "LICENSES", stage / "LICENSES")
     shutil.copytree(SOURCE / "thirdparty/licenses", stage / "thirdparty/licenses")
     shutil.copy2(templates / f"README-{system.lower()}.md", stage / "README.md")
 
@@ -227,7 +230,7 @@ def is_linux_dds_alias(path):
 
 def stage_prebuilts(stage, read, manifest, shared):
     for name, checksum in manifest["files"].items():
-        if name == "LICENSE" or name.startswith("include/") or (name.startswith("thirdparty/") and name in shared):
+        if name in ("LICENSE", "LICENSING.md", "THIRD_PARTY_NOTICES.md") or name.startswith("LICENSES/") or name.startswith("include/") or (name.startswith("thirdparty/") and name in shared):
             if shared.get(name) != checksum:
                 raise RuntimeError(f"The release inputs disagree on {name}")
             continue

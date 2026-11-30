@@ -1,4 +1,5 @@
-# Copyright (c) 2026 Chengdu NavBot Technology Co., Ltd. All rights reserved.
+# Copyright (c) 2026 Chengdu NavBot Technology Co., Ltd.
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Build the pinned Cyclone DDS dependencies into the local .deps directory.
 
 For an offline build, point --source-root to a directory containing
